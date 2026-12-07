@@ -34,7 +34,7 @@
 @media (prefers-reduced-motion: reduce) { .finergy-butterfly .sk-i { rotate: none; transition: none; } }
 
 /* Homepage Frame 1 and hero title, matched to Figma 374:923 / 374:1002. */
-.home-hero-wrap { display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: calc(10px * var(--home-hero-scale, 1)); }
+.home-hero-wrap { display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: calc(45px * var(--home-hero-scale, 1)); }
 .home-hero-stage { position: relative; flex: none; overflow: hidden; }
 .home-hero-art { position: relative; width: 1440px; height: 775px; transform: scale(var(--home-hero-scale, 1)); transform-origin: top left; }
 .home-page .home-collage-wrap { margin-top: 80px; }
@@ -43,6 +43,7 @@
 </style>
 <link rel="stylesheet" href="home-mobile.css">
 <link rel="icon" type="image/png" href="/Assets/ab_pink_star.png">
+<script src="portfolio-navigation.js"></script>
 </head>
 <body class="home-page">
 
@@ -51,7 +52,7 @@
     <nav class="nav portfolio-nav">
       <a class="nav-logo" href="index.html" aria-label="Go to home page"><img src="Assets/ab_star.png" alt="AB monogram logo"></a>
       <ul class="nav-links">
-        <li><a href="index.html" class="nav-current">work</a></li>
+        <li><a href="#my-work" class="nav-current">work</a></li>
         <li><a href="about.html">about</a></li>
         <li><a href="collage.html">collage</a></li>
         <li>
@@ -89,7 +90,7 @@
 <div class="sk home-peace-sticker" data-hero-stage="decoration" data-mobile-art="peace_zebra" style="--hero-delay:1630ms;--hero-hover-angle:45deg;--l:472px;--t:0px;--w:157.355px;--h:157.355px;"><div class="sk-i shadow-l" style="--iw:111.272px;--ih:111.272px;--r:-45.54deg;"><img src="Assets/peace_zebra.png" alt=""></div></div>
 </div></div></section>
 
-<div class="home-work-marker">
+<div class="home-work-marker" id="my-work">
   <div class="sk home-work-tape" style="--l:0px;--t:0px;--w:427.57px;--h:175.73px;">
     <div class="sk-i work-banner shadow-l home-work-peel" style="--iw:417.93px;--ih:145px;--r:-4.27deg;">
       <div class="home-work-face home-work-front"><img src="Assets/my_work_banner.png" alt="" class="banner-bg"><span class="work-title">my work:</span></div>
@@ -287,6 +288,7 @@
   var heroWrap = document.querySelector('.home-hero-wrap');
   var heroStage = document.querySelector('.home-hero-stage');
   function applyCanvasScale() {
+    if (document.body.classList.contains('portfolio-shell')) return;
     var vw = document.documentElement.clientWidth;
     var mobile = vw < 768;
     var mobileScale = vw / 402;
@@ -304,8 +306,8 @@
     }
     var gutter = vw >= 768 ? 48 : 16;
     var navHeight = 107 * vw / DESIGN_WIDTH;
-    // Restore the hero’s original viewport-wide scale independently of the projects.
-    var heroScale = vw / DESIGN_WIDTH;
+    // Keep the hero slightly inset while the navigation retains its full width.
+    var heroScale = vw / DESIGN_WIDTH * 0.9;
     document.documentElement.style.setProperty('--home-hero-scale', heroScale);
     heroWrap.style.height = HERO_HEIGHT * heroScale + 'px';
     heroStage.style.width = DESIGN_WIDTH * heroScale + 'px';
@@ -321,6 +323,13 @@
   }
   applyCanvasScale();
   window.addEventListener('resize', applyCanvasScale);
+  document.querySelector('.nav-links a[href="#my-work"]').addEventListener('click', function (event) {
+    event.preventDefault();
+    document.getElementById('my-work').scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start'
+    });
+  });
 })();
 </script>
 
@@ -436,5 +445,12 @@
 })();
 </script>
 <script src="portfolio-interactions.js"></script>
+<details class="collage-music" id="collage-music">
+ <summary><span aria-hidden="true">♫</span> listen while you explore ♡</summary>
+ <div class="collage-music-panel">
+  <iframe title="Ananya’s collage soundtrack on Spotify" data-src="https://open.spotify.com/embed/playlist/1e94GYXynH5rJYKDsefcxQ?utm_source=generator&amp;theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>
+  <a href="https://open.spotify.com/playlist/1e94GYXynH5rJYKDsefcxQ" target="_blank" rel="noopener noreferrer">open playlist in Spotify ↗</a>
+ </div>
+</details>
 </body>
 </html>

@@ -31,7 +31,7 @@
 .collage-logo-item .nav-logo { position: absolute; left: 0; top: 3px; width: 109px; height: 93px; }
 .collage-logo-paper { position: absolute; left: 8.361px; top: 3.361px; width: 92.916px; height: 92.916px; transform: rotate(4.31deg); background: #ffe7fd; filter: drop-shadow(1px 2px 3px #0008); }
 .collage-note-paper { position: absolute; left: 47.366px; top: -29.87px; object-fit: cover; pointer-events: none; }
-.collage-instruction-copy { position: absolute; left: 40.94px; top: 30px; width: 188px; font: 500 24px/30px var(--font-display); letter-spacing: .48px; transform: rotate(-8.04deg); }
+.collage-instruction-copy { position: absolute; left: 40.94px; top: 32px; width: 188px; font: 300 24px/30px var(--font-body); letter-spacing: .48px; transform: rotate(-8.04deg); }
 .collage-sticker { user-select: none; touch-action: none; }
 .collage-sticker.is-dragging { z-index: 30; }
 .collage-butterfly-flying > .collage-touch { visibility: hidden; }

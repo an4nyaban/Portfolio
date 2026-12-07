@@ -130,7 +130,7 @@
     cx += event.deltaX / scale; cy += event.deltaY / scale; draw();
   }, { passive: false });
   window.addEventListener('keydown', function (event) {
-    if (dialog.open || !ready || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (dialog.open || !ready || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('.collage-music')) return;
     if (drag) { if (event.key.startsWith('Arrow')) event.preventDefault(); return; }
     if (event.key.startsWith('Arrow')) { event.preventDefault(); vx = 0; vy = 0; keys.add(event.key); animatePan(); }
     if (event.key === 'Home' || event.key === 'Escape') { event.preventDefault(); stopMovement(); cx = 1181; cy = 847; draw(); }

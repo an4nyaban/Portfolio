@@ -21,8 +21,27 @@
   if (document.querySelector('.case-main-nav')) {
     function sizeMainNav() {
       document.documentElement.style.setProperty('--case-nav-scale', window.innerWidth / 1440);
+      var width = document.documentElement.clientWidth;
+      var available = Math.max(0, width - 32);
+      document.documentElement.style.setProperty('--case-mobile-scale', width / 402);
+      document.documentElement.style.setProperty('--case-hero-fit', Math.min(1, available / 1210));
+      document.documentElement.style.setProperty('--case-fan-fit', Math.min(1, available / 1111));
+      document.documentElement.style.setProperty('--case-thankyou-fit', Math.min(1, available / 1032));
+      document.documentElement.style.setProperty('--case-tree-fit', Math.min(1, available / 500));
     }
     sizeMainNav(); window.addEventListener('resize', sizeMainNav);
+  }
+  var sectionNav = document.getElementById('cs-subnav');
+  if (sectionNav && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      if (window.innerWidth >= 768) return;
+      var active = sectionNav.querySelector('button.active');
+      if (!active) return;
+      var navRect = sectionNav.getBoundingClientRect();
+      var buttonRect = active.getBoundingClientRect();
+      if (buttonRect.left < navRect.left + 12) sectionNav.scrollLeft += buttonRect.left - navRect.left - 12;
+      else if (buttonRect.right > navRect.right - 12) sectionNav.scrollLeft += buttonRect.right - navRect.right + 12;
+    }).observe(sectionNav, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
   function turn(element, index) {
     element.classList.add('collage-turn');
@@ -62,9 +81,18 @@
     footer.querySelectorAll(':scope > .sk, :scope > .contact-paper-group, :scope > .finergy-contact-tape').forEach(turn);
   });
 
+  document.querySelectorAll('.cs-footer-band .site-footer > .sk').forEach(function (piece) {
+    var image = piece.querySelector('img');
+    if (image) piece.dataset.mobileGem = image.getAttribute('src').split('/').pop().replace(/\.[^.]+$/, '');
+  });
   var caseContact = document.querySelector('.cs-footer-band');
   if (caseContact) {
     function sizeCaseContact() {
+      if (window.innerWidth < 768) {
+        caseContact.style.height = 328 * window.innerWidth / 402 + 'px';
+        caseContact.querySelector('.cs-footer-anchor').style.width = window.innerWidth + 'px';
+        return;
+      }
       var scale = Math.min(.65, Math.max(0, (window.innerWidth - 32) / 1440));
       caseContact.style.setProperty('--case-contact-scale', scale);
       caseContact.style.height = 523 * scale + 'px';
@@ -100,8 +128,28 @@
   document.querySelectorAll('.coming-soon-main > *').forEach(function (element) { elements.push(element); });
   if (about) elements.push.apply(elements, Array.from(document.querySelectorAll('.about-page .page > .sk, .about-page .page > .photo-frame, .about-page .page > .blurb, .about-page .page > .blurb-accent, .about-page .page > .label-plain, .about-page .page > .label-italic, .about-page .page > .exp-outer, .about-page .page > .detail-reveal')));
   if (about) document.querySelectorAll('.about-hero-collage > *, .about-hero-intro > *').forEach(function (element) { elements.push(element); });
+  if (document.body.classList.contains('cs-body')) {
+    // Reveal individual content pieces, rather than whole long sections. Keeping
+    // parent and child out of the same entrance avoids doubled scaling/fading.
+    var casePieces = Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main ul, main ol, main dl, main figure, main table, main button, main img, main video, main svg, main hr'));
+    casePieces = casePieces.filter(function (piece) { return !piece.closest('.intro-phones, .finergy-phones, .site-footer'); });
+    var phones = document.querySelector('.intro-phones');
+    if (phones) casePieces.push(phones);
+    var finergyPhones = document.querySelector('.finergy-phones');
+    if (finergyPhones) casePieces.push(finergyPhones);
+    var casePieceSet = new Set(casePieces);
+    casePieces.forEach(function (piece) {
+      var parent = piece.parentElement;
+      while (parent && parent.tagName !== 'MAIN') {
+        if (casePieceSet.has(parent)) return;
+        parent = parent.parentElement;
+      }
+      elements.push(piece);
+    });
+  }
   elements = Array.from(new Set(elements));
   function sizeFooter() {
+    if (document.body.classList.contains('portfolio-shell')) return;
     if (window.innerWidth < 768) {
       var mobileScale = window.innerWidth / 402;
       var mobileBand = document.querySelector('.home-contact-band');
@@ -121,8 +169,16 @@
     entries.forEach(function (entry) {
       // Keep observing so both upward and downward returns replay the entrance.
       entry.target.classList.toggle('is-revealed', entry.isIntersecting);
+
     });
   }, { threshold: 0, rootMargin: '0px' }) : null;
+  var caseEntranceReady = Promise.resolve();
+  if (document.body.classList.contains('cs-body')) {
+    var heroImages = Array.from(document.querySelectorAll('.intro-hero img, .finergy-hero img'));
+    caseEntranceReady = Promise.all(heroImages.map(function (image) {
+      return image.decode ? image.decode().catch(function () {}) : Promise.resolve();
+    }));
+  }
   elements.forEach(function (element, index) {
     var image = element.querySelector('img');
     var garden = about && element.parentElement.matches('.page') && image && /metro_24|piano\.png/.test(image.getAttribute('src'));
@@ -149,7 +205,12 @@
     if (element.matches('.exp-outer')) element.classList.add('experience-assembly');
     // Scatter small pieces within each region, while keeping the text first.
     if (element.matches('.sk, .about-detail-piece') && !garden) element.style.setProperty('--reveal-delay', (index % 4 * 100) + 'ms');
-    observer.observe(element);
+    if (document.body.classList.contains('cs-body')) {
+      // Paint the starting pose before observing, including the first viewport.
+      caseEntranceReady.then(function () {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { observer.observe(element); }); });
+      });
+    } else observer.observe(element);
   });
   document.querySelectorAll('.about-hero-collage > .sk').forEach(turn);
   var descriptionCard = document.querySelector('.about-page .about-hero-note');
@@ -185,4 +246,25 @@
       observer.disconnect(); elements.forEach(function (element) { element.classList.add('is-revealed'); });
     } else if (observer) { elements.forEach(function (element) { observer.observe(element); }); }
   });
+})();
+
+
+(function () {
+  function initializeMusic() {
+  var music = document.getElementById('collage-music');
+  if (!music) return;
+  music.addEventListener('toggle', function () {
+    var player = music.querySelector('iframe');
+    if (music.open && !player.hasAttribute('src')) player.src = player.dataset.src;
+  });
+  music.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && music.open) {
+      event.stopPropagation();
+      music.open = false;
+      music.querySelector('summary').focus();
+    }
+  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeMusic, { once: true });
+  else initializeMusic();
 })();

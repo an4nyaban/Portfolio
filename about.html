@@ -11,6 +11,7 @@
 <link rel="preload" href="Assets/ab_pink_star.png" as="image">
 <link rel="stylesheet" href="about-mobile.css">
 <link rel="icon" type="image/png" href="/Assets/ab_pink_star.png">
+<script src="portfolio-navigation.js"></script>
 </head>
 <body class="about-page">
 
@@ -50,7 +51,7 @@
 <div class="sk about-hero-small-shadow" data-collage-stage="large" style="--collage-delay:360ms;--collage-angle:-3deg;--l:352.6px;--t:242.4px;--w:115.858px;--h:115.858px;" data-about-mobile="381:246"><img src="Assets/about_match.png" alt=""></div>
 <div class="sk" data-collage-stage="large" style="--collage-delay:592ms;--collage-angle:3deg;--l:209.76px;--t:629.162px;--w:374.336px;--h:104.272px;" data-about-mobile="381:247"><picture class="about-responsive-piano"><source media="(max-width: 767px)" srcset="Assets/about_mobile/piano.png"><img src="Assets/about_hero/piano.png" alt=""></picture></div>
 <picture class="about-hero-photo" data-collage-stage="photos" style="--collage-delay:0ms;--collage-angle:-3deg;left:120.01px;top:220.397px;width:233.185px;height:233.185px;" data-about-mobile="381:248"><source media="(max-width: 767px)" srcset="Assets/about_mobile/photo-1.png"><img src="Assets/about_hero/photo-1.png" alt="Ananya" style="display:block;width:100%;height:100%;"></picture>
-<div class="about-hero-photo about-hero-photo-two" data-collage-stage="photos" style="--collage-delay:0ms;--collage-angle:3deg;left:236.6px;top:410.29px;width:222.334px;height:222.334px;" data-about-mobile="381:249"><img src="Assets/about_hero/photo-2.png" alt="Ananya" style="position:absolute;width:168.11%;height:126.03%;left:-34.26%;top:-8.99%;"></div>
+<div class="about-hero-photo about-hero-photo-two" data-collage-stage="photos" style="--collage-delay:0ms;--collage-angle:3deg;left:236.6px;top:410.29px;width:222.334px;height:222.334px;" data-about-mobile="381:249"><img src="Assets/about_hero/silver_foxxx.jpg" alt="Ananya" style="display:block;width:100%;height:100%;object-fit:cover;object-position:25% center;"></div>
 <div class="sk" data-collage-stage="large" style="--collage-delay:824ms;--collage-angle:-3deg;--l:452.65px;--t:304.72px;--w:158.937px;--h:158.937px;" data-about-mobile="381:250"><div class="sk-i about-hero-small-shadow" style="--iw:115.858px;--ih:115.858px;--r:30.94deg;"><img src="Assets/about_brat.png" alt=""></div></div>
 <div class="sk" data-collage-stage="large" style="--collage-delay:1056ms;--collage-angle:3deg;--l:118.05px;--t:446.93px;--w:119.282px;--h:157.452px;" data-about-mobile="381:251"><div class="sk-i about-hero-small-shadow" style="--iw:119.282px;--ih:157.452px;--r:0deg;"><div class="crop"><img src="Assets/india_stamp_flower.jpg" alt="" style="width:103.2%;height:102.77%;left:-3.2%;top:-2.6%;"></div></div></div>
 <div class="sk" data-collage-stage="stickers" style="--collage-delay:1984ms;--collage-angle:-3deg;--l:436.1px;--t:458.19px;--w:91.925px;--h:90.246px;" data-about-mobile="381:252"><div class="sk-i about-hero-small-shadow" style="--iw:76.942px;--ih:74.692px;--r:-13.16deg;"><img src="Assets/hk_stra.png" alt=""></div></div>
@@ -521,6 +522,7 @@
   var wrap = document.querySelector('.canvas-wrap');
 
   function applyCanvasScale() {
+    if (document.body.classList.contains('portfolio-shell')) return;
     var vw = window.innerWidth;
     if (vw < MOBILE_BREAKPOINT) {
       var mobileScale = vw / 402;
@@ -604,5 +606,12 @@
 })();
 </script>
 <script src="portfolio-interactions.js"></script>
+<details class="collage-music" id="collage-music">
+ <summary><span aria-hidden="true">♫</span> listen while you explore ♡</summary>
+ <div class="collage-music-panel">
+  <iframe title="Ananya’s collage soundtrack on Spotify" data-src="https://open.spotify.com/embed/playlist/1e94GYXynH5rJYKDsefcxQ?utm_source=generator&amp;theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>
+  <a href="https://open.spotify.com/playlist/1e94GYXynH5rJYKDsefcxQ" target="_blank" rel="noopener noreferrer">open playlist in Spotify ↗</a>
+ </div>
+</details>
 </body>
 </html>

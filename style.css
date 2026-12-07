@@ -1,7 +1,7 @@
 /* ===== Design tokens (from creative brief) ===== */
 :root {
   --pink: #FFE8F5;
-  --cream: #FFFCF6;
+  --cream: #F2F2F2;
   --white: #FFFFFF;
   --black: #000000;
   --burgundy: #820C40;
@@ -2554,10 +2554,10 @@ button:focus-visible {
 .nav.portfolio-nav .nav-links li:nth-child(n+3) { width: 135.362px; }
 .nav.portfolio-nav .nav-links a { display: flex; align-items: center; height: 46.263px; line-height: 45px; }
 /* About hero only; the remaining About sections retain their layout. */
-.about-hero-intro { position: absolute; left: 757px; top: 154px; width: 631px; display: flex; flex-direction: column; gap: 27px; align-items: center; }
-.about-hero-heading { width: 474.871px; display: flex; flex-direction: column; align-items: center; gap: 11.489px; }
+.about-hero-intro { position: absolute; left: 757px; top: 134px; width: 631px; display: flex; flex-direction: column; gap: 27px; align-items: center; }
+.about-hero-heading { position: relative; top: 10px; width: 474.871px; display: flex; flex-direction: column; align-items: center; gap: 11.489px; }
 .about-hero-heading .about-name-label { width: 100%; font-size: 30.637px; line-height: 15px; }
-.about-hero-heading .about-name { margin: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 112.016px; font-size: 84.251px; line-height: 14.361px; letter-spacing: 1.685px; }
+.about-hero-heading .about-name { margin: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 112.016px; font-size: 78px; line-height: 14.361px; letter-spacing: 1.56px; }
 .about-hero-note { position: relative; width: 631px; height: 507px; }
 .about-hero-paper { position: absolute; left: 0; top: 80px; width: 631px; height: 427px; }
 .about-hero-paper > img { position: absolute; left: 0; top: 0; width: 631px; height: 423px; object-fit: cover; }
@@ -2607,7 +2607,7 @@ button:focus-visible {
 .about-name-peel { --name-peel: 0px; position: relative; display: inline-grid; isolation: isolate; transition: --name-peel 420ms cubic-bezier(.25,.7,.25,1); }
 .about-name-front, .about-name-back { grid-area: 1 / 1; display: flex; align-items: center; height: 112.016px; padding-inline: 14px; font: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; paint-order: stroke fill; -webkit-text-stroke: 24px white; pointer-events: none; }
 .about-name-front { clip-path: polygon(-30px -30px, calc(100% - var(--name-peel)) -30px, calc(100% - var(--name-peel)) calc(100% + 30px), -30px calc(100% + 30px)); }
-.about-name-back { z-index: 2; color: #ddd3c4; -webkit-text-stroke-color: #f4eee4; clip-path: polygon(calc(100% - var(--name-peel)) -30px, 100% -30px, 100% calc(100% + 30px), calc(100% - var(--name-peel)) calc(100% + 30px)); transform-origin: right center; transform: translateX(calc(-2 * var(--name-peel))) scaleX(-1); filter: drop-shadow(-3px 5px 3px #0004); }
+.about-name-back { z-index: 2; color: #c8c8c8; -webkit-text-stroke-color: #e4e4e4; clip-path: polygon(calc(100% - var(--name-peel)) -30px, 100% -30px, 100% calc(100% + 30px), calc(100% - var(--name-peel)) calc(100% + 30px)); transform-origin: right center; transform: translateX(calc(-2 * var(--name-peel))) scaleX(-1); filter: drop-shadow(-3px 5px 3px #0004); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
  .about-name.is-stuck .about-name-peel { cursor: grab; }
  .about-name.is-stuck .about-name-peel:hover { --name-peel: 64px; }
@@ -2673,8 +2673,8 @@ a.nav-logo:focus-visible, a.nav-logo-cs:focus-visible { outline: 3px solid #006c
 .home-work-peel { --name-peel: 0px; overflow: visible; transition: --name-peel 420ms cubic-bezier(.25,.7,.25,1); }
 .home-work-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .home-work-front { clip-path: polygon(-5px -5px, calc(100% - var(--name-peel)) -5px, calc(100% - var(--name-peel)) calc(100% + 5px), -5px calc(100% + 5px)); }
-.home-work-back { pointer-events: none; clip-path: polygon(calc(100% - var(--name-peel)) -5px, 100% -5px, 100% calc(100% + 5px), calc(100% - var(--name-peel)) calc(100% + 5px)); transform-origin: right center; transform: translateX(calc(-2 * var(--name-peel))) scaleX(-1); filter: brightness(1.08) saturate(.35) drop-shadow(-3px 5px 3px #0004); }
-.home-work-back .work-title { color: #d5b7c5; }
+.home-work-back { pointer-events: none; clip-path: polygon(calc(100% - var(--name-peel)) -5px, 100% -5px, 100% calc(100% + 5px), calc(100% - var(--name-peel)) calc(100% + 5px)); transform-origin: right center; transform: translateX(calc(-2 * var(--name-peel))) scaleX(-1); filter: grayscale(1) brightness(1.08) drop-shadow(-3px 5px 3px #0004); }
+.home-work-back .work-title { color: #c8c8c8; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .home-work-peel:hover { --name-peel: 70px; } }
 @media (prefers-reduced-motion: reduce) { .home-work-peel { transition: none; } }
 
@@ -2833,3 +2833,67 @@ a.nav-logo:active img, a.nav-logo-cs:active img { opacity: 0; }
   .placeful-thankyou .ty-finergy-wrap, .placeful-thankyou .ty-buzzwalk-wrap,
   .placeful-thankyou .ty-arrow, .placeful-thankyou .ty-card { transition: none; }
 }
+
+/* Slightly larger accent stickers in the About hero collage. */
+.about-hero-collage [data-about-mobile="381:255"],
+.about-hero-collage [data-about-mobile="381:264"],
+.about-hero-collage [data-about-mobile="381:265"],
+.about-hero-collage [data-about-mobile="381:270"] { scale: 1.25; }
+
+.about-hero-collage [data-about-mobile="381:265"] { scale: 1.6; }
+
+/* Placeful phones settle into the hero before floating continuously. */
+.intro-phones.scroll-reveal { translate: 0 55px; scale: .85; rotate: -7deg; transition: opacity 900ms ease, translate 1000ms cubic-bezier(.2,.8,.2,1), scale 1000ms cubic-bezier(.2,.8,.2,1), rotate 1000ms cubic-bezier(.2,.8,.2,1); }
+.intro-phones.scroll-reveal.is-revealed { translate: 0 0; scale: 1; rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-phones.scroll-reveal { opacity: 1; translate: none; scale: 1; rotate: none; transition: none; }
+}
+
+/* Finergy hero: phones rise into place over a slowly breathing green glow. */
+.finergy-phones.scroll-reveal { opacity: 0; translate: 0 55px; scale: .84; rotate: -6deg; transition: opacity 900ms ease, translate 1100ms cubic-bezier(.16,1,.3,1), scale 1100ms cubic-bezier(.16,1,.3,1), rotate 1100ms cubic-bezier(.16,1,.3,1); }
+.finergy-phones.scroll-reveal.is-revealed { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+@keyframes finergy-hero-glow-breathe {
+  0%, 100% { transform: scale(.88); opacity: .75; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finergy-hero-glow { transform-origin: center; animation: finergy-hero-glow-breathe 3s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finergy-phones.scroll-reveal { opacity: 1; translate: none; scale: 1; rotate: none; transition: none; }
+}
+
+@keyframes case-content-pop {
+  from { opacity: 0; translate: 0 22px; scale: .94; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes case-phone-arrive {
+  from { opacity: 0; translate: 0 55px; scale: .84; rotate: -6deg; }
+  to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+}
+@keyframes placeful-phone-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-body .scroll-reveal:not(.is-revealed) { transition: none; }
+  .cs-body .scroll-reveal.is-revealed { animation: case-content-pop 700ms cubic-bezier(.2,.8,.2,1) both; }
+  .cs-body .intro-phones.is-revealed, .cs-body .finergy-phones.is-revealed { animation: case-phone-arrive 1100ms cubic-bezier(.16,1,.3,1) both; }
+  .cs-body .intro-phones.is-revealed { animation: case-phone-arrive 1100ms cubic-bezier(.16,1,.3,1) both, placeful-phone-float 2s ease-in-out 1100ms infinite; }
+}
+
+/* A stationary soundtrack control stays within reach while exploring the canvas. */
+.collage-music { position: fixed; left: 18px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; color: #252122; font: 400 14px/1.5 var(--font-body); }
+.collage-music summary { width: fit-content; max-width: calc(100vw - 36px); padding: 11px 16px; border: 0; border-radius: 24px; background: #ffe8f5; box-shadow: 0 2px 8px #a4145059; list-style: none; cursor: pointer; }
+.collage-music summary::-webkit-details-marker { display: none; }
+.collage-music summary:focus-visible, .collage-music-panel a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.collage-music summary > span { margin-right: 6px; }
+.collage-music-panel { position: absolute; left: 0; bottom: calc(100% + 12px); width: min(352px, calc(100vw - 36px)); padding: 10px; border: 0; border-radius: 18px; background: #f2f2f2; box-shadow: 0 8px 30px #a4145066; }
+.collage-music-panel iframe { display: block; width: 100%; height: min(352px, calc(100dvh - 150px)); border: 0; border-radius: 12px; }
+.collage-music-panel a { display: block; margin: 8px 4px 0; color: var(--teal); font-size: 12px; text-decoration: none; }
+.collage-music-panel a:hover { text-decoration: underline; }
+
+/* The page frame can navigate without unloading the outer Spotify player. */
+.portfolio-content-frame .collage-music { display: none; }
+html.portfolio-shell-root, .portfolio-shell { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; zoom: 1; }
+.portfolio-content-host { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100dvh; border: 0; background: #f2f2f2; }
